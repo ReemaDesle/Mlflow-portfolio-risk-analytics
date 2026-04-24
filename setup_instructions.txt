@@ -1,0 +1,113 @@
+# MLflow Portfolio Risk Analytics - Setup Guide
+
+
+
+## 📂 Project Structure
+
+```text
+Mlflow-portfolio-risk-analytics/
+├── .git/
+├── new/
+│   ├── m1_shock_classifier.pkl
+│   ├── ... (updated model artifacts & CSVs)
+├── old/
+│   ├── m1_shock_classifier.pkl
+│   ├── ... (baseline model artifacts & CSVs)
+├── venv/                       # (Local virtual environment)
+├── comparison_report.html
+├── comparison_report.py
+├── extract_metrics.py
+├── master_data.csv
+├── ml_flow_experiment.py
+├── mlflow_volatility.db        # (Local MLflow tracking DB)
+├── setup_instructions.txt
+└── train_models.py
+```
+
+Here is a breakdown of the key files and directories in this repository:
+
+- **`train_models.py`**  
+  The main pipeline script used to train the machine learning models (shock classifiers, MLP/Ridge predictors, clustering models) based on market data.
+
+- **`extract_metrics.py`**  
+  A utility script that parses evaluation metrics (like SHAP values, feature importance, coefficients) from the trained models.
+
+- **`ml_flow_experiment.py`**  
+  Integrates with MLflow to track model experiments, log parameters, and record performance metrics into a central tracking database.
+
+- **`comparison_report.py`**  
+  A script that compares the performance metrics of completely separated pipeline runs and generates a summary report (`comparison_report.html`, `metrics_delta.csv`).
+
+- **`master_data.csv`**  
+  The primary historical dataset used for training and testing the volatility/risk models.
+
+- **`new/`** & **`old/`**  
+  Storage directories containing localized artifacts of different pipeline states. They hold `.pkl` files (the trained model weights) and `.csv` files (SHAP values, prediction results) for past baseline ("old") and upgraded ("new") models.
+
+- **`mlflow_volatility.db`**  *(Local Only - not tracked by git)*  
+  The local SQLite database storing MLflow tracking information, generated automatically when running the MLflow experiments.
+
+---
+
+## 🚀 Setup Instructions
+
+Follow these steps to set up the project locally from scratch.
+
+### Step 1: Clone the Repository
+First, retrieve the repository from GitHub:
+```bash
+git clone https://github.com/YOUR_USERNAME/Mlflow-portfolio-risk-analytics.git
+cd Mlflow-portfolio-risk-analytics
+```
+*(Note: Replace `YOUR_USERNAME` with the actual GitHub username or the correct organization URL).*
+
+### Step 2: Create a Virtual Environment
+It's highly recommended to use a virtual environment to isolate the project's dependencies so they do not conflict with your global Python installation.
+
+**On Windows:**
+```powershell
+python -m venv venv
+.\venv\Scripts\activate
+```
+
+**On macOS / Linux:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### Step 3: Install Dependencies
+Ensure you have the required Python libraries installed. If the repository includes a `requirements.txt` file in the future, you can simply run:
+```bash
+pip install -r requirements.txt
+```
+If not, you will need to manually install the major dependencies used in this pipeline. The expected core modules are:
+```bash
+pip install pandas scikit-learn mlflow shap
+```
+
+### Step 4: Run the Machine Learning Pipeline
+Once your environment is set up, you can execute the pipeline in the following order:
+
+1. **Train Models:** Run `train_models.py` to process `master_data.csv` and generate the `.pkl` files in the output directories.
+   ```bash
+   python train_models.py
+   ```
+
+2. **Extract Metrics & Log to MLflow:** Run the MLflow experiment tracker. This will parse the models and log their metrics locally to `mlflow_volatility.db` inside an `mlruns` directory.
+   ```bash
+   python extract_metrics.py
+   python ml_flow_experiment.py
+   ```
+
+3. **Generate Reports:** To visualize comparison tracking between older base models and newer updated ones.
+   ```bash
+   python comparison_report.py
+   ```
+
+### Step 5: View MLflow Tracking UI
+To explore the tracked experiments natively via the MLflow User Interface, run the MLflow UI server from your terminal:
+```bash
+mlflow ui --backend-store-uri sqlite:///mlflow_volatility.db
+```
+Open a browser and navigate to `http://localhost:5000` to view interactively tracked model metrics, parameters, and parameters.

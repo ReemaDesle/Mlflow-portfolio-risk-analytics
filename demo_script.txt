@@ -1,0 +1,74 @@
+# MLflow Portfolio Risk Analytics - Demonstration Script
+
+## 🎯 Objective
+To effectively demonstrate the value, architecture, and performance improvements of the Portfolio Risk Analytics pipeline to stakeholders, mentors, or team members.
+
+---
+
+## 🎬 Part 1: Introduction & The Problem
+**(Screen shows: Slide deck or empty terminal)**
+
+**Speaker:**
+"Hello everyone, and welcome to the demo of our Portfolio Risk Analytics platform. 
+
+In today's highly volatile financial environment, relying on simple historical averages or basic sentiment analysis isn't enough to protect a portfolio. We needed a robust, predictive, and mathematically sound way to anticipate market shocks, measure recovery times, and score overall risk.
+
+To solve this, we built a comprehensive multi-model Machine Learning pipeline—and today, I'm going to show you how we track our models' performance, and specifically, how we upgraded our system from a data-starved baseline to a repository-scale, fully optimized engine."
+
+---
+
+## 🎬 Part 2: The Machine Learning Pipeline
+**(Screen shows: Visual Studio Code with `train_models.py` open)**
+
+**Speaker:**
+"Our data intelligence pipeline is driven by several specialized models taking in market data and financial sentiment. 
+- **M1** classifies the type of market shock.
+- **M2** predicts the recovery duration.
+- **M3 to M6** handle deeper predictive analytics, clustering, and risk scoring.
+
+As you can see here in our training script, we ingest our `master_data.csv`. What you're looking at is the foundation where our models learn the complex, non-linear relationships between financial news sentiment and actual market volatility. 
+
+Whenever we get new data, we run this training pipeline to generate localized model artifacts, which are saved down into our local directories."
+
+---
+
+## 🎬 Part 3: MLflow Experiment Tracking
+**(Screen shows: Terminal running `python ml_flow_experiment.py`, then switching to the MLflow UI `http://localhost:5000`)**
+
+**Speaker:**
+"Training a model is only half the battle. We need to rigorously track *how* the models perform. For this, we integrated MLflow.
+
+By running our experiment script, we automatically ingest our model metrics—like accuracy, F1-scores, and SHAP values for feature importance. 
+
+*(Point to the MLflow UI)* 
+As you can see in the MLflow tracking server, we have a clear history of our runs. We can see precisely which parameters were used and securely version control our pipeline's performance. It gives us total observability into our quantitative research."
+
+---
+
+## 🎬 Part 4: The Performance Upgrade (Dashboard)
+**(Screen shows: The `comparison_report.html` interactive dashboard in a web browser)**
+
+**Speaker:**
+"The real breakthrough happened when we scaled our data. We recently upgraded our pipeline from a baseline dataset of just 18 historical points to a rich dataset of over 1,300 data points. 
+
+Instead of just looking at raw logs, we built this interactive, high-fidelity dashboard. 
+
+*(Interact with the charts on the dashboard)*
+Here on the dashboard, you can see the direct comparison between the 'Old' baseline models and the 'New' upgraded models. 
+- Look at the **Statistical Significance Indicator**: we now have vastly improved prediction confidence.
+- Notice the **Model Performance Radar**: our updated shock classifiers and recovery predictors drastically outperform the old baseline across all key metrics.
+- We also plotted the **SHAP feature importance**, which transparently explains *why* the model is making its predictions, giving our insights true explainability.
+
+This dashboard isn't just a reporting tool; it's a dynamic interface that objectively proves the statistical edge our pipeline has achieved."
+
+---
+
+## 🎬 Part 5: Conclusion & Next Steps
+**(Screen shows: The dashboard's summary section or final slide)**
+
+**Speaker:**
+"In summary, we have transitioned from basic analytics to a professional, scalable machine learning tracked environment. By leveraging MLflow for tracking and an interactive dashboard for metric visualization, we can confidently deploy these models to accurately forecast portfolio risk.
+
+Our next steps involve integrating this backend intelligence natively into our React frontend for real-time user-facing analytics.
+
+"
