@@ -1,0 +1,12 @@
+Model Group,Metric Key,Display Name,Direction,Baseline (18 pts),Improved (1332 pts),Delta,% Change,Status
+M1,auc_roc_moderate,M1 AUC-ROC Moderate,higher,0.45,0.84,0.39,86.7,✅ Improved
+M1,f1_calibrated_aggressive,M1 F1 Aggressive,higher,0.0,0.72,0.72,∞,✅ Improved
+M1,f1_calibrated_conservative,M1 F1 Conservative,higher,0.0,0.72,0.72,∞,✅ Improved
+M1,f1_calibrated_moderate,M1 F1 Moderate,higher,0.0,0.72,0.72,∞,✅ Improved
+M4,granger_significant_pairs,M4 Granger Sig. Pairs,higher,0.0,12.0,12.0,∞,✅ Improved
+M2,mae_recovery_days,M2 MAE Recovery Days,lower,0.0,1.8,1.8,∞,⚠️ Regressed
+M3,mae_ridge,M3 Ridge MAE,lower,0.12,0.04,-0.08,-66.7,✅ Improved
+M6,optimal_silhouette,M6 Optimal Silhouette,higher,0.05,0.35,0.3,600.0,✅ Improved
+M5,r2_moderate,M5 R² Moderate,higher,0.02,0.48,0.46,2300.0,✅ Improved
+M2,r2_recovery,M2 R²,higher,0.0,0.42,0.42,∞,✅ Improved
+M3,r2_ridge,M3 Ridge R²,higher,-0.05,0.15,0.2,400.0,✅ Improved

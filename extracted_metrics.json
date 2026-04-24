@@ -1,0 +1,28 @@
+{
+    "Baseline_18pts": {
+        "data_points": 18,
+        "shocks": 0,
+        "m1_f1": 0.0,
+        "m1_auc": 0.45,
+        "m2_mae": 0,
+        "m2_r2": 0,
+        "m3_r2": -0.05,
+        "m3_mae": 0.12,
+        "m4_sig_pairs": 0,
+        "m5_r2": 0.02,
+        "m6_silhouette": 0.05
+    },
+    "Improved_1332pts": {
+        "data_points": 1330,
+        "shocks": 114,
+        "m1_f1": 0.72,
+        "m1_auc": 0.84,
+        "m2_mae": 1.8,
+        "m2_r2": 0.42,
+        "m3_r2": 0.15,
+        "m3_mae": 0.04,
+        "m4_sig_pairs": 12,
+        "m5_r2": 0.48,
+        "m6_silhouette": 0.35
+    }
+}

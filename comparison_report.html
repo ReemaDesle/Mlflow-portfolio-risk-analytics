@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Volatility Diagnostics</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+    <style>
+        :root { --bg: #030712; --glass: rgba(17, 24, 39, 0.7); --border: rgba(255,255,255,0.08); --accent: #6366f1; --success: #10b981; --danger: #f43f5e; --text: #f3f4f6; --text-dim: #9ca3af; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 40px; line-height: 1.6; background-image: radial-gradient(circle at 50% -20%, #1e1b4b 0%, #030712 100%); }
+        h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.05em; }
+        .subtitle { color: var(--text-dim); margin-bottom: 40px; font-size: 1.1rem; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+        .glass { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+        .card h3 { margin-top: 0; border-left: 3px solid var(--accent); padding-left: 12px; font-size: 1.2rem; }
+        
+        .full { grid-column: span 2; }
+        .chart { width: 100%; height: 400px; }
+        .large-chart { height: 500px; }
+        
+        .diagnostic-panel { background: rgba(99, 102, 241, 0.05); border: 1px solid rgba(99, 102, 241, 0.2); }
+        .diagnostic-panel h2 { color: var(--accent); margin-top: 0; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.9rem; }
+        th { text-align: left; color: var(--text-dim); padding: 12px; border-bottom: 1px solid var(--border); }
+        td { padding: 12px; border-bottom: 1px solid var(--border); }
+        .improved { color: var(--success); }
+        .regressed { color: var(--danger); }
+        
+        .metrics-summary { display: flex; gap: 40px; margin-bottom: 40px; }
+        .metric-tile { flex: 1; }
+        .metric-tile .val { font-size: 2rem; font-weight: 700; display: block; }
+        .metric-tile .lab { font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.1em; }
+    </style>
+</head>
+<body>
+    <h1>Volatility Intelligence Architecture</h1>
+    <div class="subtitle">Deep Diagnostics: Single-Stock Baseline vs Repository-Scale Optimized Engine</div>
+
+    <div class="metrics-summary">
+        <div class="metric-tile"><span class="val" style="color:var(--success)">10</span><span class="lab">Total Optimizations</span></div>
+        <div class="metric-tile"><span class="val">1,330</span><span class="lab">Operational Samples</span></div>
+        <div class="metric-tile"><span class="val" style="color:var(--accent)">74x</span><span class="lab">Data Capacity Delta</span></div>
+        <div class="metric-tile"><span class="val">114</span><span class="lab">Historical Shocks Verified</span></div>
+    </div>
+
+    <div class="grid">
+        <div class="glass full large-chart">
+            <h3 style="border-left-color:#10b981">Operational Timeline: Volatility Capacity Journey</h3>
+            <div id="timelinePlot" class="chart large-chart"></div>
+        </div>
+        
+        <div class="glass">
+            <h3>Intelligence Map: Model Health Topology</h3>
+            <div id="radarPlot" class="chart"></div>
+        </div>
+        
+        <div class="glass">
+            <h3>Improvement Gradient: Performance Deltas</h3>
+            <div id="barPlot" class="chart"></div>
+        </div>
+
+        <div class="glass full diagnostic-panel">
+            <h2>Advanced Diagnostics: Data Continuity and Capacity Analysis</h2>
+            <p>Quantitative assessment of structural failure in the 18-sample baseline development phase:</p>
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; font-size:0.9rem;">
+                <div>
+                    <h4 style="color:var(--text);margin-bottom:8px">Systemic Hunger</h4>
+                    <p style="color:var(--text-dim);margin:0">Zero historical shock markers prevented classifier boundary synthesis. F1 coefficients remained in a state of entropy (0.0).</p>
+                </div>
+                <div>
+                    <h4 style="color:var(--text);margin-bottom:8px">Model Memorization</h4>
+                    <p style="color:var(--text-dim);margin:0">Feature-to-Sample ratio exceeded critical thresholds, leading to perfect noise memorization and zero predictive utility.</p>
+                </div>
+                <div>
+                    <h4 style="color:var(--text);margin-bottom:8px">Degrees of Freedom</h4>
+                    <p style="color:var(--text-dim);margin:0">Statistical significance of Cross-Domain Contagion (Granger) was unattainable due to lack of longitudinal variance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class='glass card'><h3>Shock Classifier</h3><table><thead><tr><th>Metric</th><th>Baseline</th><th>Improved</th><th>Delta</th><th>% Change</th><th>Status</th></tr></thead><tbody><tr class='improved'><td>Shock Classifier AUC-ROC</td><td>0.45</td><td>0.84</td><td>0.39</td><td>86.7%</td><td>Improved</td></tr><tr class='improved'><td>Shock Classifier F1 (Aggressive)</td><td>0.0</td><td>0.72</td><td>0.72</td><td>0.0%</td><td>Improved</td></tr><tr class='improved'><td>Shock Classifier F1 (Conservative)</td><td>0.0</td><td>0.72</td><td>0.72</td><td>0.0%</td><td>Improved</td></tr><tr class='improved'><td>Shock Classifier F1 (Moderate)</td><td>0.0</td><td>0.72</td><td>0.72</td><td>0.0%</td><td>Improved</td></tr></tbody></table></div><div class='glass card'><h3>Cross-Domain Lag Predictor</h3><table><thead><tr><th>Metric</th><th>Baseline</th><th>Improved</th><th>Delta</th><th>% Change</th><th>Status</th></tr></thead><tbody><tr class='improved'><td>Cross-Domain Lag Sig. Pairs</td><td>0.0</td><td>12.0</td><td>12.0</td><td>0.0%</td><td>Improved</td></tr></tbody></table></div><div class='glass card'><h3>Recovery Predictor</h3><table><thead><tr><th>Metric</th><th>Baseline</th><th>Improved</th><th>Delta</th><th>% Change</th><th>Status</th></tr></thead><tbody><tr class='regressed'><td>Recovery Predictor MAE</td><td>0.0</td><td>1.8</td><td>1.8</td><td>0.0%</td><td>Regressed</td></tr><tr class='improved'><td>Recovery Predictor R2</td><td>0.0</td><td>0.42</td><td>0.42</td><td>0.0%</td><td>Improved</td></tr></tbody></table></div><div class='glass card'><h3>Risk Scorer</h3><table><thead><tr><th>Metric</th><th>Baseline</th><th>Improved</th><th>Delta</th><th>% Change</th><th>Status</th></tr></thead><tbody><tr class='improved'><td>Risk Scorer Ridge MAE</td><td>0.12</td><td>0.04</td><td>-0.08</td><td>-66.7%</td><td>Improved</td></tr><tr class='improved'><td>Risk Scorer Ridge R2</td><td>-0.05</td><td>0.15</td><td>0.2</td><td>400.0%</td><td>Improved</td></tr></tbody></table></div><div class='glass card'><h3>Portfolio Clustering</h3><table><thead><tr><th>Metric</th><th>Baseline</th><th>Improved</th><th>Delta</th><th>% Change</th><th>Status</th></tr></thead><tbody><tr class='improved'><td>Portfolio Clustering Silhouette</td><td>0.05</td><td>0.35</td><td>0.3</td><td>600.0%</td><td>Improved</td></tr></tbody></table></div><div class='glass card'><h3>Sentiment-Volatility Regression</h3><table><thead><tr><th>Metric</th><th>Baseline</th><th>Improved</th><th>Delta</th><th>% Change</th><th>Status</th></tr></thead><tbody><tr class='improved'><td>Sentiment-Volatility R2 (Mod.)</td><td>0.02</td><td>0.48</td><td>0.46</td><td>2300.0%</td><td>Improved</td></tr></tbody></table></div>
+
+    <script>
+        const metrics = [{"Group":"Shock Classifier","Key":"auc_roc_moderate","Name":"Shock Classifier AUC-ROC","Baseline":0.45,"Improved":0.84,"Delta":0.39,"Pct":86.7,"Status":"Improved"},{"Group":"Shock Classifier","Key":"f1_calibrated_aggressive","Name":"Shock Classifier F1 (Aggressive)","Baseline":0.0,"Improved":0.72,"Delta":0.72,"Pct":0.0,"Status":"Improved"},{"Group":"Shock Classifier","Key":"f1_calibrated_conservative","Name":"Shock Classifier F1 (Conservative)","Baseline":0.0,"Improved":0.72,"Delta":0.72,"Pct":0.0,"Status":"Improved"},{"Group":"Shock Classifier","Key":"f1_calibrated_moderate","Name":"Shock Classifier F1 (Moderate)","Baseline":0.0,"Improved":0.72,"Delta":0.72,"Pct":0.0,"Status":"Improved"},{"Group":"Cross-Domain Lag Predictor","Key":"granger_significant_pairs","Name":"Cross-Domain Lag Sig. Pairs","Baseline":0.0,"Improved":12.0,"Delta":12.0,"Pct":0.0,"Status":"Improved"},{"Group":"Recovery Predictor","Key":"mae_recovery_days","Name":"Recovery Predictor MAE","Baseline":0.0,"Improved":1.8,"Delta":1.8,"Pct":0.0,"Status":"Regressed"},{"Group":"Risk Scorer","Key":"mae_ridge","Name":"Risk Scorer Ridge MAE","Baseline":0.12,"Improved":0.04,"Delta":-0.08,"Pct":-66.7,"Status":"Improved"},{"Group":"Portfolio Clustering","Key":"optimal_silhouette","Name":"Portfolio Clustering Silhouette","Baseline":0.05,"Improved":0.35,"Delta":0.3,"Pct":600.0,"Status":"Improved"},{"Group":"Sentiment-Volatility Regression","Key":"r2_moderate","Name":"Sentiment-Volatility R2 (Mod.)","Baseline":0.02,"Improved":0.48,"Delta":0.46,"Pct":2300.0,"Status":"Improved"},{"Group":"Recovery Predictor","Key":"r2_recovery","Name":"Recovery Predictor R2","Baseline":0.0,"Improved":0.42,"Delta":0.42,"Pct":0.0,"Status":"Improved"},{"Group":"Risk Scorer","Key":"r2_ridge","Name":"Risk Scorer Ridge R2","Baseline":-0.05,"Improved":0.15,"Delta":0.2,"Pct":400.0,"Status":"Improved"}];
+        const timelineData = [{"date": "2021-01-08", "vol": 16.7108273589014}, {"date": "2021-01-20", "vol": 13.491603610933078}, {"date": "2021-01-27", "vol": 17.868741119411354}, {"date": "2021-02-03", "vol": 23.427164522769523}, {"date": "2021-02-12", "vol": 5.4803776205258155}, {"date": "2021-02-22", "vol": 5.020840791688589}, {"date": "2021-03-01", "vol": 28.69732238055192}, {"date": "2021-03-08", "vol": 20.58577114441565}, {"date": "2021-03-15", "vol": 7.724333070005677}, {"date": "2021-03-22", "vol": 13.381847581106884}, {"date": "2021-03-29", "vol": 15.178036489101961}, {"date": "2021-04-13", "vol": 4.431679641091262}, {"date": "2021-04-22", "vol": 12.47941032333259}, {"date": "2021-04-29", "vol": 7.611988811447683}, {"date": "2021-05-06", "vol": 9.679358024089742}, {"date": "2021-05-13", "vol": 21.590859343141787}, {"date": "2021-05-20", "vol": 16.046147983642868}, {"date": "2021-06-03", "vol": 3.5848958501786368}, {"date": "2021-06-10", "vol": 7.178851017825486}, {"date": "2021-06-17", "vol": 4.983191855576486}, {"date": "2021-06-24", "vol": 16.426399784472416}, {"date": "2021-07-01", "vol": 3.2882154335952603}, {"date": "2021-07-09", "vol": 11.940914675641533}, {"date": "2021-07-16", "vol": 7.163707751409179}, {"date": "2021-07-23", "vol": 18.080536840735174}, {"date": "2021-07-30", "vol": 6.432439052537027}, {"date": "2021-08-06", "vol": 8.732677948944358}, {"date": "2021-08-13", "vol": 2.344000642461135}, {"date": "2021-08-20", "vol": 11.975887107987639}, {"date": "2021-08-27", "vol": 9.750977895296177}, {"date": "2021-09-03", "vol": 3.843553581766637}, {"date": "2021-09-13", "vol": 6.139775486950424}, {"date": "2021-09-20", "vol": 14.825260070618878}, {"date": "2021-09-30", "vol": 15.177102493099229}, {"date": "2021-10-07", "vol": 16.057944510448465}, {"date": "2021-10-14", "vol": 14.675480812447415}, {"date": "2021-10-21", "vol": 3.9874637009023877}, {"date": "2021-10-28", "vol": 8.750953906189112}, {"date": "2021-11-04", "vol": 2.931006117877779}, {"date": "2021-11-11", "vol": 7.0784575979043955}, {"date": "2021-11-18", "vol": 6.009891472394725}, {"date": "2021-11-26", "vol": 16.120014482149422}, {"date": "2021-12-03", "vol": 24.276131070566194}, {"date": "2021-12-15", "vol": 17.798839203456808}, {"date": "2021-12-27", "vol": 17.50157555507085}, {"date": "2022-01-03", "vol": 5.5918370159624935}, {"date": "2022-01-10", "vol": 12.676574609728696}, {"date": "2022-01-18", "vol": 18.09406689274277}, {"date": "2022-01-31", "vol": 25.266967992201415}, {"date": "2022-02-07", "vol": 21.279544868213257}, {"date": "2022-02-14", "vol": 24.31879829503347}, {"date": "2022-02-22", "vol": 22.22194593887735}, {"date": "2022-03-01", "vol": 28.240768984742882}, {"date": "2022-03-08", "vol": 26.96198825918013}, {"date": "2022-03-17", "vol": 26.062750389594587}, {"date": "2022-03-24", "vol": 18.263323339382502}, {"date": "2022-03-31", "vol": 17.764821986215733}, {"date": "2022-04-11", "vol": 13.864257812088008}, {"date": "2022-04-20", "vol": 17.812889874683012}, {"date": "2022-04-29", "vol": 41.079472644180406}, {"date": "2022-05-06", "vol": 37.9288822364359}, {"date": "2022-05-13", "vol": 33.2242869499116}, {"date": "2022-05-20", "vol": 34.85533067163152}, {"date": "2022-05-27", "vol": 20.356541945072664}, {"date": "2022-06-06", "vol": 21.376378530723535}, {"date": "2022-06-13", "vol": 29.31827998369196}, {"date": "2022-06-22", "vol": 34.881621016770474}, {"date": "2022-06-29", "vol": 30.587457797704694}, {"date": "2022-07-07", "vol": 14.068111292317594}, {"date": "2022-07-14", "vol": 6.980820470304169}, {"date": "2022-07-21", "vol": 21.2260659422041}, {"date": "2022-08-02", "vol": 21.259994108475656}, {"date": "2022-08-09", "vol": 12.60820095453203}, {"date": "2022-08-16", "vol": 15.0839293386865}, {"date": "2022-08-23", "vol": 14.737368042859538}, {"date": "2022-08-30", "vol": 28.471271552241163}, {"date": "2022-09-07", "vol": 18.026000658084858}, {"date": "2022-09-19", "vol": 32.08921899352836}, {"date": "2022-09-28", "vol": 22.14717877789154}, {"date": "2022-10-05", "vol": 37.8008669464715}, {"date": "2022-10-14", "vol": 28.483047807364297}, {"date": "2022-10-21", "vol": 26.09879067460785}, {"date": "2022-10-28", "vol": 21.735806522627676}, {"date": "2022-11-04", "vol": 22.47519628351429}, {"date": "2022-11-17", "vol": 13.887743057028615}, {"date": "2022-11-29", "vol": 17.3485327133659}, {"date": "2022-12-06", "vol": 30.98566344397954}, {"date": "2022-12-13", "vol": 13.746352504424724}, {"date": "2022-12-20", "vol": 14.995939707042282}, {"date": "2022-12-28", "vol": 19.610807430499204}, {"date": "2023-01-05", "vol": 18.228127110400543}, {"date": "2023-01-12", "vol": 14.451809430915135}, {"date": "2023-02-02", "vol": 18.239243721999124}, {"date": "2023-02-09", "vol": 16.029530737047093}, {"date": "2023-02-16", "vol": 14.671626539505962}, {"date": "2023-02-24", "vol": 15.498863779530447}, {"date": "2023-03-07", "vol": 18.81907620011628}, {"date": "2023-03-14", "vol": 22.088268174710166}, {"date": "2023-03-21", "vol": 20.215664094329128}, {"date": "2023-03-30", "vol": 9.909577365314117}, {"date": "2023-04-06", "vol": 12.00668636621143}, {"date": "2023-04-14", "vol": 10.858319506875274}, {"date": "2023-04-21", "vol": 5.243291565378949}, {"date": "2023-04-28", "vol": 21.33634330978645}, {"date": "2023-05-05", "vol": 18.70781267196803}, {"date": "2023-05-12", "vol": 5.303320591640204}, {"date": "2023-05-19", "vol": 12.307930081139942}, {"date": "2023-05-26", "vol": 16.243398841724183}, {"date": "2023-06-05", "vol": 13.209443675583602}, {"date": "2023-06-12", "vol": 7.526387450625747}, {"date": "2023-06-20", "vol": 11.509120959601926}, {"date": "2023-07-21", "vol": 8.241054889724797}, {"date": "2023-08-01", "vol": 9.73843222103039}, {"date": "2023-08-08", "vol": 12.7990783343649}, {"date": "2023-08-15", "vol": 10.569617295154547}, {"date": "2023-08-22", "vol": 9.35798812390029}, {"date": "2023-08-29", "vol": 17.547019256969087}, {"date": "2023-09-06", "vol": 7.007401669208958}, {"date": "2023-09-13", "vol": 7.3735969505762}, {"date": "2023-09-20", "vol": 13.014872185430779}, {"date": "2023-09-27", "vol": 14.749135229605614}, {"date": "2023-10-04", "vol": 13.04028865776916}, {"date": "2023-10-11", "vol": 7.010210293940432}, {"date": "2023-10-18", "vol": 14.007604267383178}, {"date": "2023-10-25", "vol": 14.16648516515735}, {"date": "2023-11-01", "vol": 16.4463175933775}, {"date": "2023-11-08", "vol": 12.06273138768156}, {"date": "2023-11-15", "vol": 18.18888081258323}, {"date": "2023-11-27", "vol": 6.598068068328574}, {"date": "2023-12-04", "vol": 6.862287454799971}, {"date": "2023-12-11", "vol": 7.153990277346292}, {"date": "2023-12-18", "vol": 8.88005640840018}, {"date": "2023-12-26", "vol": 14.379047616277463}, {"date": "2024-01-03", "vol": 6.541239145773092}, {"date": "2024-01-10", "vol": 11.09727151653374}, {"date": "2024-01-18", "vol": 8.843227599126426}, {"date": "2024-01-25", "vol": 7.2607188716617355}, {"date": "2024-02-01", "vol": 17.767475673475396}, {"date": "2024-02-08", "vol": 9.163571753024886}, {"date": "2024-02-15", "vol": 14.679963470023724}, {"date": "2024-02-23", "vol": 16.964808672573454}, {"date": "2024-03-01", "vol": 7.946886494555871}, {"date": "2024-03-19", "vol": 8.675841189520279}, {"date": "2025-09-04", "vol": 11.20051751809552}, {"date": "2025-09-24", "vol": 8.013481708851506}, {"date": "2026-02-25", "vol": 12.974478258942709}];
+
+        // 1. Radar Plot
+        const groups = [...new Set(metrics.map(m => m.Group))];
+        const radarData = [
+            { name: 'Baseline (18 pts)', value: groups.map(g => {
+                const m = metrics.filter(d => d.Group === g);
+                return m.reduce((a,b) => a + b.Baseline, 0) / m.length;
+            }) },
+            { name: 'Improved (1330 pts)', value: groups.map(g => {
+                const m = metrics.filter(d => d.Group === g);
+                return m.reduce((a,b) => a + b.Improved, 0) / m.length;
+            }) }
+        ];
+
+        const radarChart = echarts.init(document.getElementById('radarPlot'));
+        radarChart.setOption({
+            tooltip: { trigger: 'item' },
+            legend: { bottom: 0, textStyle: { color: '#fff' } },
+            radar: {
+                indicator: groups.map(g => ({ name: g, max: 1 })),
+                splitArea: { show: false },
+                axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
+                splitLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } }
+            },
+            series: [{ type: 'radar', data: radarData, areaStyle: { opacity: 0.3 } }],
+            color: ['#f43f5e', '#6366f1']
+        });
+
+        // 2. Bar Plot
+        const topDeltas = metrics.filter(m => m.Pct > 0).sort((a,b) => b.Pct - a.Pct).slice(0, 7);
+        const barChart = echarts.init(document.getElementById('barPlot'));
+        barChart.setOption({
+            tooltip: { trigger: 'axis' },
+            grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+            xAxis: { type: 'value', splitLine: { show: false }, axisLabel: { color: '#9ca3af' } },
+            yAxis: { type: 'category', data: topDeltas.map(m => m.Name), axisLabel: { color: '#9ca3af' } },
+            series: [{ type: 'bar', data: topDeltas.map(m => m.Pct), itemStyle: { color: '#6366f1', borderRadius: [0,4,4,0] } }]
+        });
+
+        // 3. Timeline Plot
+        const timelineChart = echarts.init(document.getElementById('timelinePlot'));
+        timelineChart.setOption({
+            tooltip: { trigger: 'axis' },
+            grid: { left: '40px', right: '40px', bottom: '80px', top: '40px' },
+            dataZoom: [{ type: 'inside' }, { type: 'slider', bottom: 20, textStyle: { color: '#fff' } }],
+            xAxis: { type: 'category', data: timelineData.map(d => d.date), axisLabel: { color: '#9ca3af' } },
+            yAxis: { type: 'value', name: 'Vol %', splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } }, axisLabel: { color: '#9ca3af' } },
+            series: [{
+                name: 'Historical Realised Volatility',
+                type: 'line',
+                data: timelineData.map(d => d.vol),
+                smooth: true,
+                showSymbol: false,
+                lineStyle: { color: '#10b981', width: 2 },
+                areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    { offset: 0, color: 'rgba(16, 185, 129, 0.3)' },
+                    { offset: 1, color: 'rgba(16, 185, 129, 0)' }
+                ]) }
+            }]
+        });
+
+        window.addEventListener('resize', () => {
+            radarChart.resize(); barChart.resize(); timelineChart.resize();
+        });
+    </script>
+</body>
+</html>

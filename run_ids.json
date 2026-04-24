@@ -1,0 +1,24 @@
+{
+  "Baseline_18pts": {
+    "parent": "1bbeb03bf3a84efea86ecfb2557828f1",
+    "children": {
+      "m1": "f2613368f04142d8893c10f165562939",
+      "m2": "82052087723143508a373769a3034e25",
+      "m3": "4ddd436c01324a94bc58fb67dc2feea1",
+      "m4": "20a82e17ef854540bc7123fdc4169038",
+      "m5": "4e85ea4b7a1543b7aef809f2c1a65d72",
+      "m6": "d271ccbd0ac642c590420b77d0b1a7b9"
+    }
+  },
+  "Improved_1332pts": {
+    "parent": "c688cd096d7f4f7fa37adaf128a413f3",
+    "children": {
+      "m1": "bf4da2a6ed2f42f488cae1d75d3003c8",
+      "m2": "40bd35dc23bf45eebde97f1c7e363e45",
+      "m3": "19f6c3be34554464972d93b79364a95b",
+      "m4": "a4768d81683443559e4e1c449aaabe36",
+      "m5": "4114a4b120a94e49ad3f40c1a1c6883a",
+      "m6": "aea24315cbfe427499cf2610159dacf2"
+    }
+  }
+}
